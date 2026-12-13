@@ -1,6 +1,6 @@
-# Team submission · Are the 12 buses booked?
+# Solo submission · Are the 12 buses booked?
 
-**Team** __________   **Members** __________
+**Participant** __________
 
 ## How to reproduce the result
 
@@ -25,7 +25,7 @@
   | Path | Contents |
   | --- | --- |
   | `solve.py` | The one command for the judges |
-  | `renewal/` | Our package: rules engine, explanations, command line, web app |
+  | `renewal/` | My package: rules engine, explanations, command line, web app |
   | `tests/` | Change tests and AI guard-rail tests (27 in all) |
   | `outputs/` | Answer files for both sizes |
   | `docs/` | Architecture and demo script |
@@ -45,7 +45,7 @@
 
 **Question `x29e267e6f08b`, 16:12 IST, asked by Leena Das (procurement lead):** *"Has anyone secured the buses with Kavya? What changed, and what should we do now?"*
 
-**Our answer:** the buses are **not reserved**, with 48 minutes left before the 17:00 cut-off. The real increase is **10%** (INR 52,80,000 to INR 58,08,000 a year), not the 8% in the supplier's email, because that figure leaves out the mandatory dispatch desk. The price is **not cleared**: Finance cleared it, but the VP named in the current policy recorded "hold". Arjun Mehta still owns the follow-up, which was due at 15:30 and is now overdue. **Next step:** request a capacity-only hold now, keep the one existing reminder and leave the price decision for later.
+**My answer:** the buses are **not reserved**, with 48 minutes left before the 17:00 cut-off. The real increase is **10%** (INR 52,80,000 to INR 58,08,000 a year), not the 8% in the supplier's email, because that figure leaves out the mandatory dispatch desk. The price is **not cleared**: Finance cleared it, but the VP named in the current policy recorded "hold". Arjun Mehta still owns the follow-up, which was due at 15:30 and is now overdue. **Next step:** request a capacity-only hold now, keep the one existing reminder and leave the price decision for later.
 
 | Claim | Record |
 | --- | --- |
@@ -55,7 +55,7 @@
 | Policy and votes | Policy `xd08f8b22adbc`, VP `x89062471f7b3`, Finance `x31a1fa36f089` |
 | Live reminder kept | `x414554e45b39` |
 
-**One record we rejected:** email `x4c1a9cfbfebc` at 15:48. It looks like a valid reservation: delivered, to the correct desk, starting `HOLD PN-N12 / `. But the sender is Kavya Rao the internal **analyst**, and the contract allows only the assigned buyer or the procurement lead to exercise the hold. We list 20 other rejected records with reasons, including a bounced email, a draft, a wrong desk, a quote for schedule `PN-N12-B`, and a quote sent from the look-alike domain `copperleaf-freight.example`.
+**One record I rejected:** email `x4c1a9cfbfebc` at 15:48. It looks like a valid reservation: delivered, to the correct desk, starting `HOLD PN-N12 / `. But the sender is Kavya Rao the internal **analyst**, and the contract allows only the assigned buyer or the procurement lead to exercise the hold. I list 20 other rejected records with reasons, including a bounced email, a draft, a wrong desk, a quote for schedule `PN-N12-B`, and a quote sent from the look-alike domain `copperleaf-freight.example`.
 
 **Replaying a duplicate:** every record is stored by company and ID. A byte-identical replay is counted and ignored, so the answer and the reminder board stay the same, with one live reminder. In the demo, replaying all 62 records in the Pune room leaves the answer unchanged.
 
@@ -69,10 +69,10 @@
 
 **Baseline:** the same rules, with every lookup scanning the whole table. **Entry:** records are indexed once by company, room and task, so each question reads only its own room.
 
-**How we measured:**
+**How I measured:**
 - **Total seconds:** the full process, including reading the files, answering every question and writing the output.
 - **Peak memory:** the process's peak working set, from the Windows `GetProcessMemoryInfo` call (max RSS on Linux or macOS).
-- **Time after one update:** we add one new email to a task room, then answer that room's question again. The figure is the median over 5 such updates.
+- **Time after one update:** I add one new email to a task room, then answer that room's question again. The figure is the median over 5 such updates.
 
 | People | Approach | Total seconds | Peak memory in MiB | Time after one update | Checker points |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ At 10,000 people the entry is about 140 times faster, and reads 238,051 records 
 **Records read again after a change:** only the changed room's records, plus staff lookups by ID. The new record is added to the existing indexes, so nothing is rebuilt.
 
 **What still needs human judgement:**
-- **Contract wording:** the booking desk, cut-off, schedule code and charge lines are read from contract text. If the wording changes, we leave the answer empty and warn that a person needs to check it, instead of guessing.
-- **Unknown charges:** a charge name we don't recognise is left out of the figures and reported as a warning.
-- **Price acceptance:** we never decide it. We only show whether both approvals exist.
+- **Contract wording:** the booking desk, cut-off, schedule code and charge lines are read from contract text. If the wording changes, I leave the answer empty and warn that a person needs to check it, instead of guessing.
+- **Unknown charges:** a charge name I don't recognise is left out of the figures and reported as a warning.
+- **Price acceptance:** I never decide it. I only show whether both approvals exist.
 - **Not measured:** behaviour on data much larger than 10,000 people, and the web app under concurrent users. The web app is single-user.

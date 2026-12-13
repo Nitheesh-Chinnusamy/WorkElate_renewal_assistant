@@ -4,7 +4,7 @@ How the assistant is built. The status table at the end says what is built and m
 
 ## The one-line story
 
-> Records come in, we keep only what is valid and visible, rules decide, and every answer shows its proof.
+> Records come in, I keep only what is valid and visible, rules decide, and every answer shows its proof.
 
 ## The picture
 
@@ -56,12 +56,12 @@ The numbers match the terms explained below.
 | No. | Term | Simple meaning | Pune example | Say this |
 |---|---|---|---|---|
 | ① | Idempotency | The same event twice changes nothing | A replayed request gives one reminder | "Replays are safe." |
-| ② | Indexing | Prepare lookups, don't rescan every file | Find this room's emails directly | "We look up, we don't search everything." |
+| ② | Indexing | Prepare lookups, don't rescan every file | Find this room's emails directly | "I look up, I don't search everything." |
 | ③ | Partitioning | Split the data into independent groups | Pune's records sit in their own room | "Rooms can be spread across servers." |
 | ④ | Access control | Only allowed people get answers | Leena has a grant for this room | "No grant, no details." |
-| ⑤ | Temporal validity | Use only what was true at that time | At 4:12 we ignore later emails | "We never look into the future." |
+| ⑤ | Temporal validity | Use only what was true at that time | At 4:12 I ignore later emails | "It never looks into the future." |
 | ⑥ | Deterministic rules engine | Same input, same output | 10% is above the 6% limit | "Rules decide, not guesses." |
-| ⑦ | Data minimisation | Share only what is needed | The supplier never sees our limit | "Private limits stay inside." |
+| ⑦ | Data minimisation | Share only what is needed | The supplier never sees the internal limit | "Private limits stay inside." |
 | ⑧ | Incremental recomputation | Redo only what changed | A new Pune email updates only Pune | "One update doesn't mean a full rerun." |
 
 ## Demo script
@@ -71,7 +71,7 @@ The numbers match the terms explained below.
 | 1 | Question | Open Pune at 4:12 pm | "Leena has 48 minutes." |
 | 2 | C. Gate | Show access and time | "First, what may she see, as of now?" |
 | 3 | D. Rules | Show the five results | "Not reserved. Price is up 10% and not approved." |
-| 4 | E. Output | Open "Why not?" | "Here is what we rejected, and why." |
+| 4 | E. Output | Open "Why not?" | "Here is what I rejected, and why." |
 | 5 | ① | Send one event twice | "Still one reminder." |
 | 6 | ⑧ | Add a valid HOLD email | "Pune changes to closed. Other rooms are untouched." |
 | 7 | ③ | Show the diagram | "This is how it would scale." |
@@ -103,4 +103,4 @@ The numbers match the terms explained below.
 | Incremental recomputation ⑧ | Built and measured | One update reads 93 of 2,132 records |
 | "Why not?", web screen, "Break it" | Built | `py -m renewal serve` |
 | AI reviewer (F): explains, never decides | Built; tested offline with a stand-in | 9 AI tests; run `py -m renewal ai` with the real key |
-| Multiple servers | Not built: a scaling design only | Say "our design", not "we run" |
+| Multiple servers | Not built: a scaling design only | Say "my design", not "I run" |
