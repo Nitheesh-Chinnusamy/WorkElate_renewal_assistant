@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+
+# Never commit the Gemini key or cached AI replies
+.env
+.ai-cache/
+
+# Scratch output from local runs (the real answers live in outputs/)
+/answers.jsonl
+/pilot.jsonl
+/rollout.jsonl

@@ -1,6 +1,6 @@
 # Renewal decision assistant: architecture
 
-This is the **planned** design. Check the status table at the end before presenting.
+How the assistant is built. The status table at the end says what is built and measured, and what is only a design.
 
 ## The one-line story
 
@@ -76,13 +76,31 @@ The numbers match the terms explained below.
 | 6 | ⑧ | Add a valid HOLD email | "Pune changes to closed. Other rooms are untouched." |
 | 7 | ③ | Show the diagram | "This is how it would scale." |
 
-## Status (update before presenting)
+## Where each part lives
 
-| Part | Status |
+| Part | File |
 |---|---|
-| Rules engine (D), access and time checks (C) | Draft passes the local checker at both sizes |
-| Duplicate removal ① | In the draft, not yet tested |
-| Grouping by room ②③ | In the draft, on one machine only |
-| Incremental recomputation ⑧ | Not built |
-| Supplier draft ⑦, "Why not?", web screen | Not built |
-| Multiple servers | Not planned: a scaling idea only |
+| A. Ingest | [loader.py](../renewal/loader.py), [timeutil.py](../renewal/timeutil.py) |
+| B. Store: indexes, duplicates | [store.py](../renewal/store.py) |
+| C. Gate, D. Rules | [engine.py](../renewal/engine.py), [documents.py](../renewal/documents.py) |
+| Command line, scored output | [solve.py](../solve.py), [cli.py](../renewal/cli.py) |
+| E. Output: brief, "Why not?", drafts, leak check, timeline | [explain.py](../renewal/explain.py), [ledger.py](../renewal/ledger.py), [money.py](../renewal/money.py) |
+| Web screen and "Break it" | [server.py](../renewal/web/server.py), [index.html](../renewal/web/static/index.html) |
+| F. Optional AI reviewer (Gemini), claim checker, draft checker | [ai.py](../renewal/ai.py) |
+| Tests | [test_changes.py](../tests/test_changes.py), [test_ai.py](../tests/test_ai.py) |
+| Measurements | [bench.py](../renewal/bench.py), [perf.py](../renewal/perf.py) |
+
+## Status (checked 2026-12-13)
+
+| Part | Status | Proof |
+|---|---|---|
+| Rules engine (D), access and time checks (C) | Built | Checker 20/20 at both sizes |
+| Duplicate removal ① | Built and tested | `tests/`, "Replay every event twice" |
+| Indexing ② | Built and measured | 10,000 people: 55 s baseline vs 0.39 s |
+| Partitioning by room ③ | Built, on one machine | Each question reads only its room |
+| Access control ④, temporal validity ⑤ | Built and tested | No-access and future-record tests |
+| Data minimisation ⑦ | Built | Automatic leak check on supplier drafts |
+| Incremental recomputation ⑧ | Built and measured | One update reads 93 of 2,132 records |
+| "Why not?", web screen, "Break it" | Built | `py -m renewal serve` |
+| AI reviewer (F): explains, never decides | Built; tested offline with a stand-in | 9 AI tests; run `py -m renewal ai` with the real key |
+| Multiple servers | Not built: a scaling design only | Say "our design", not "we run" |

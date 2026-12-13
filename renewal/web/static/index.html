@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief · Renewal desk</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%233b5bdb'/><text x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>C</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">C</span>
+    <span><strong>Chief</strong><small>Renewal desk</small></span>
+  </div>
+  <label class="casepick">
+    <span>Renewal</span>
+    <select id="case"></select>
+  </label>
+  <div class="actions">
+    <span class="chip" id="viewer"></span>
+    <button class="btn ghost" id="outsider" title="See what someone without permission gets">View as outsider</button>
+    <button class="btn ghost" id="tourbtn">How to read this</button>
+    <button class="btn ghost icon" id="theme" aria-label="Switch light or dark">◐</button>
+    <button class="btn ghost aitoggle" id="aitoggle" role="switch" aria-checked="false" title="Turn AI recommendations on or off"><span class="switch" aria-hidden="true"></span>AI</button>
+    <button class="btn logbtn" id="logbtn" aria-expanded="false" aria-controls="logpanel" title="See every step the engine ran"><span class="dot" aria-hidden="true"></span>Engine log<span class="aichip" id="aichip" hidden>+ AI</span></button>
+  </div>
+</header>
+
+<section class="timebar" id="tour-time" aria-label="Clock">
+  <button class="btn primary" id="play">▶ Replay the afternoon</button>
+  <div class="clock"><output id="time">--:--</output><small id="day"></small></div>
+  <div class="scrub">
+    <div class="ticks" id="ticks"></div>
+    <input type="range" id="slider" step="1" aria-label="Time of day">
+    <div class="ends"><span id="from"></span><span id="to"></span></div>
+  </div>
+</section>
+
+<main id="main">
+  <div id="warnings"></div>
+
+  <section class="hero" id="tour-hero">
+    <div class="hero-main">
+      <p class="asked"><span class="avatar sm" id="asker">L</span><span id="question"></span></p>
+      <h1 id="verdict" aria-live="polite">Loading…</h1>
+      <p class="sub" id="subline"></p>
+      <div class="todo" id="todo"></div>
+    </div>
+    <aside class="countdown" id="countdown"></aside>
+  </section>
+
+  <section class="answers" id="answers"></section>
+
+  <section class="block" id="tour-proof">
+    <header class="block-head">
+      <div><h2>How Chief decided</h2><p>Five checks, in order. Open a step to see what was used and what was thrown out.</p></div>
+    </header>
+    <ol class="steps" id="steps"></ol>
+    <div class="stepbody" id="stepbody"></div>
+  </section>
+
+  <section class="block">
+    <header class="block-head">
+      <div><h2>The afternoon, moment by moment</h2><p>What changed at each point, and how many reminders are live. Select a card to jump there.</p></div>
+    </header>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section class="block" id="tour-break">
+    <header class="block-head">
+      <div><h2>Try to break it</h2><p>Change the data at the time shown above. Nothing on disk is touched.</p></div>
+      <button class="btn" data-kind="reset">Reset data</button>
+    </header>
+    <div class="tests" id="tests"></div>
+    <ul class="results" id="results" aria-live="polite"></ul>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<aside class="logpanel" id="logpanel" hidden aria-labelledby="log-title">
+  <header>
+    <div><h2 id="log-title">Engine log</h2><p>Top: every step the engine ran for the time shown. Bottom: the AI explains it, and the engine checks every figure the AI writes. Select an ID to open it.</p></div>
+    <div class="row"><button class="btn dark" id="copylog">Copy</button><button class="btn dark icon" id="log-close" aria-label="Close engine log">✕</button></div>
+  </header>
+  <div class="pane-label"><b>Engine</b><small>decides · exact rules, same as the scored command</small></div>
+  <div class="terminal" id="enginelog" role="log" aria-live="polite"></div>
+  <section class="aipane" id="aipane" aria-labelledby="ai-title">
+    <div class="pane-label ai">
+      <b id="ai-title"><span class="spark" aria-hidden="true">✦</span> AI reviewer</b>
+      <small id="ai-meta">explains · never decides</small>
+      <span class="tally" id="ai-tally"></span>
+      <button class="btn dark sm" id="ai-plant" title="Change one figure in the AI's text and watch the checker catch it">Plant a wrong figure</button>
+    </div>
+    <div class="ai-body" id="ai-body" aria-live="polite"></div>
+  </section>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <header><h2 id="drawer-title"></h2><button class="btn ghost icon" id="drawer-close" aria-label="Close">✕</button></header>
+  <div id="drawer-body"></div>
+</aside>
+
+<div class="tour" id="tour" hidden>
+  <p class="step-no" id="tour-no"></p>
+  <h3 id="tour-title"></h3>
+  <p id="tour-text"></p>
+  <div><button class="btn ghost" id="tour-skip">Close</button><button class="btn primary" id="tour-next">Next</button></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
